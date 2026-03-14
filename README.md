@@ -1,65 +1,155 @@
-# DromoLys_FullStack_Assignment
-Full-Stack Take-Home Assignment (48 Hours)
+# DromoLys Full-Stack CSV Analyzer
 
+## Overview
 
-
-## 📦 Submission Instructions (Mandatory)
-
-All candidates must submit their solution using the official public GitHub repository:
-
-👉 **[https://github.com/career-dromolys/DromoLys_FullStack_Assignment](https://github.com/career-dromolys/DromoLys_FullStack_Assignment)**
-
-Please follow the steps below carefully.
+This project is a simple full-stack CSV analysis tool. Users can upload a CSV file, view the data in a table, select a column, compute statistics, and generate a histogram. The backend performs CSV parsing and statistical computations, while the frontend displays the data and visualizations.
 
 ---
 
-### 1. Fork & Branch
+## Tech Stack
 
-* Fork the above repository to your GitHub account.
-* Create a **new branch with your full name**
-* Do **not** commit directly to the `main` branch.
+### Backend
+
+* Node.js
+* Express.js
+* csv-parser
+* multer
+* cors
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+* Chart.js
 
 ---
 
-### 2. Project Structure (Strict)
+## Setup & Run Instructions
 
-Your implementation **must** follow this folder structure inside the repository:
+### Run Locally
 
-```text
-DromoLys_FullStack_Assignment/
-├── frontend/
-│   └── (React / UI code)
-├── backend/
-│   └── (API / server code)
-└── README.md
+**1. Clone the repository**
+
+```
+git clone https://github.com/najyaa55/DromoLys_FullStack_Assignment.git
+cd DromoLys_FullStack_Assignment
 ```
 
-* `frontend/` → UI implementation (table, stats panel, histogram, etc.)
-* `backend/` → CSV parsing, statistics, and histogram APIs
-* You may choose any tech stack, but **backend computation is mandatory**
+**2. Start Backend**
+
+```
+cd backend
+npm install
+node server.js
+```
+
+Backend runs at:
+
+```
+http://localhost:5000
+```
+
+**3. Start Frontend**
+
+Open the frontend file in a browser:
+
+```
+frontend/index.html
+```
+
+Upload the provided CSV file to analyze the dataset.
 
 ---
 
-### 3. README Requirements
+## API Endpoints
 
-Update `README.md` with:
+### Upload CSV
 
-* Tech stack used (frontend + backend)
-* Setup & run instructions (local / Docker)
-* API endpoints implemented
-* Assumptions, limitations, and tie-handling logic (if any)
+```
+POST /api/upload
+```
+
+Uploads a CSV file and returns dataset information.
+
+Response example:
+
+```
+{
+  "dataset_id": 1,
+  "columns": [
+    {"name":"Age","type":"numeric"},
+    {"name":"City","type":"string"}
+  ]
+}
+```
+
+### Get Table Data
+
+```
+GET /api/dataset/{id}/table
+```
+
+Returns all rows of the dataset for display.
+
+### Column Statistics
+
+```
+GET /api/dataset/{id}/column/{col}/stats
+```
+
+Returns statistics for a selected column.
+
+Statistics returned:
+
+* min
+* max
+* mean
+* median
+* mode
+* missing_count
+
+### Histogram Data
+
+```
+GET /api/dataset/{id}/column/{col}/hist
+```
+
+Returns histogram bins and counts for numeric columns.
 
 ---
 
-### 4. Final Submission (via Email)
+## Assumptions
 
-Push your completed work to your named branch and email the following details to:
-
-📧 **careers.dromolys@gmail.com**
-
-* GitHub repository link (**your fork**)
-* Branch name used for submission
-* 5–10 line summary explaining your approach and design choices
-* **2–3 screenshots** of the running application (for UI reference)
+* Dataset size is approximately 1000 rows.
+* Only one dataset is stored in memory during runtime.
+* CSV file format is assumed to have headers.
 
 ---
+
+## Limitations
+
+* Uploaded datasets are not persisted to a database.
+* Only one dataset can be processed at a time.
+* Table pagination and search are not implemented.
+* Column type detection uses simple numeric checks.
+
+---
+
+## Tie-Handling Logic
+
+* For **numeric columns**, if multiple values have the same highest frequency, the mode returns an array of values.
+* For **categorical columns**, the most frequent value is returned as the mode.
+
+Example:
+
+```
+"mode": [12, 15]
+```
+
+---
+
+## Author
+
+Full-Stack Engineer Take-Home Assignment
+DromoLys Research & Development Pvt. Ltd.
